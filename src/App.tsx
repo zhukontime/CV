@@ -33,7 +33,7 @@ function App() {
               alt="LinkedIn"
             />
             <LinkIcon
-              href="https://github.com/Career200"
+              href="https://github.com/zhukontime"
               icon={githubIcon}
               alt="GitHub"
             />
