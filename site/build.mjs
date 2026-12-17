@@ -211,7 +211,7 @@ ul.plain { list-style:none; padding:0; margin:0; } ul.plain li { margin:0 0 .5re
   .dates { font-size:8.5pt; line-height:1.9; } .exp-tools { display:none; }
   details.full::details-content { content-visibility:visible; display:block; }
   details.full li { font-size:inherit; margin-bottom:.2rem; } h4 { margin:.5rem 0 .15rem; font-size:7.5pt; }
-  .stretch { text-decoration:none; } .stretch::after { content:none; }
+  .stretch { text-decoration:none; } .stretch::after, .stretch.open::after { content:none !important; }
   .js .stretch-x { display:inline !important; color:inherit !important; }
   a { color:inherit; text-decoration:none; } a[href^="http"]::after { content:none; }
   .contacts a[data-print]:not([data-print=""]) { font-size:0; } .contacts a[data-print]:not([data-print=""])::after { content:attr(data-print); font-size:9pt; }
