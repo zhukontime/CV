@@ -85,7 +85,7 @@ const css = String.raw`
 .map-strip { height:16px; width:min(100% - 4rem, var(--rail) + var(--col) + var(--margin) + 2*var(--gap)); margin:0 auto; background:var(--paper); position:relative; overflow:hidden; }
 @media (max-width:1100px) { .map-strip { width:min(100% - 4rem, var(--rail) + var(--col) + var(--gap)); } }
 @media (max-width:720px) { .map-strip { width:100%; } }
-.map-strip::before { content:""; position:absolute; inset:0; background:var(--map) center 63% / 1400px auto no-repeat; }
+.map-strip::before { content:""; position:absolute; inset:0; background:var(--map) center / 1400px auto no-repeat; }
 :root.dark-mode .map-strip::before { filter:invert(1); }
 @media (prefers-color-scheme:dark) { :root.no-js .map-strip::before { filter:invert(1); } }
 .sec.masthead { margin-top:0; padding-top:1rem; --tw:98px; }
