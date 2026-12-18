@@ -66,9 +66,8 @@ const body = `
   <div class="theme" role="group" aria-label="Theme"><button type="button" data-theme="dark" aria-label="Dark" title="Dark"><svg viewBox="0 0 24 24"><mask id="mm"><rect width="24" height="24" fill="#fff"/><circle cx="16.6" cy="7.4" r="6.6" fill="#000"/></mask><circle cx="12.6" cy="11.4" r="8.6" mask="url(#mm)"/></svg></button><button type="button" data-theme="auto" aria-label="Auto" title="Auto (follows system)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18z"/></svg></button><button type="button" data-theme="light" aria-label="Light" title="Light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18.60" y1="12.00" x2="21.20" y2="12.00"/><line x1="16.67" y1="16.67" x2="18.51" y2="18.51"/><line x1="12.00" y1="18.60" x2="12.00" y2="21.20"/><line x1="7.33" y1="16.67" x2="5.49" y2="18.51"/><line x1="5.40" y1="12.00" x2="2.80" y2="12.00"/><line x1="7.33" y1="7.33" x2="5.49" y2="5.49"/><line x1="12.00" y1="5.40" x2="12.00" y2="2.80"/><line x1="16.67" y1="7.33" x2="18.51" y2="5.49"/></g></svg></button></div>
 </header>
 ${sec("summary", "Summary", `<p data-layer="summary" data-src="${C.summary.src}">${inl(C.summary.body)}</p>`)}
-${sec("experience", "Experience", `<div class="exp-tools"><button class="expand-all" type="button">expand all</button></div>` + C.roles.map(role).join("") + `<p class="omitted">Earlier, non-engineering roles left out.</p>`)}
+${sec("experience", "Experience", `<div class="exp-tools"><button class="expand-all" type="button">expand all</button></div>` + C.roles.map(role).join(""))}
 ${sec("skills", "Skills", `<dl class="skills">${C.skills.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`)}
-${sec("projects", "Projects", `<ul class="plain">${C.projects.map((p) => `<li>${inl(p)}</li>`).join("")}</ul>`)}
 ${sec("mentoring", "Mentoring", C.mentoring.map((p) => `<p>${inl(p)}</p>`).join(""))}
 ${sec("hobbies", "Outside work", `<p>${inl(C.hobbies)}</p>`)}
 ${sec("education", "Education", `<p>${inl(C.education)}</p>`)}
@@ -202,6 +201,7 @@ ul.plain { list-style:none; padding:0; margin:0; } ul.plain li { margin:0 0 .5re
 @media print {
   @page { size:A4; margin:13mm 14mm 13mm 22mm; }
   body { font-size:10pt; line-height:1.36; background:#fff; }
+  .role:not(.role-full):has(details.full) .short { display:none; } /* bullets repeat it in print */
   .sn-sheet, .theme, .map-strip, .sn-ref, .sn-toggle, .sidenote, .copy, .expand-all, details.full > summary, .no-print { display:none !important; }
   .masthead { padding-top:0; } .masthead h1 { padding-right:0; }
   .page { max-width:none; padding:0 !important; display:block !important; }
