@@ -44,6 +44,17 @@ export const summary = {
 
 export const roles = [
   {
+    org: "Independent", title: "Open source and personal projects", dates: "10.2026 – now",
+    short: {
+      src: "jobtracker stories/agent-workflow + Boop 2026-12-18",
+      body: [
+        "I added support for a new headphone model to eara (Linux): my device report and code, shipped by the maintainer, tested on hardware. ",
+        "I'm adding a \"follow system\" theme option to Learning Harness (Electron/Next.js). ",
+        "I'm building a TypeScript deckbuilder spec-first, in test-led vertical slices with planning and review gates for the coding agents, and I maintain create-cloudflare-grammy-bot on npm.",
+      ],
+    },
+  },
+  {
     org: "Quantori", title: "Software Engineer", dates: "05.2023 – 09.2026", full: true,
     short: {
       src: "draft from stories",
@@ -97,7 +108,7 @@ export const skills = [
   ["Testing", "Jest, React Testing Library, visual regression (Storybook + Puppeteer)"],
   ["Tooling", "GitHub Actions, pnpm workspaces / monorepos, Webpack, Rspack, Docker, Node.js"],
   ["Side projects", "Astro, Preact, nanostores, Tailwind CSS, Prisma, Zod, Firebase, Cloudflare Workers"],
-  ["AI-assisted", "Claude Code, daily"],
+  ["AI-assisted", "Claude Code (daily driver), spec-driven agent workflows, AI-assisted code review"],
   ["Spoken", "English (C2), Russian (native)"],
 ];
 
