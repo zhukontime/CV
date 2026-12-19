@@ -6,10 +6,12 @@
   "scripts": {
     "build": "node site/build.mjs && cp dzhukov.pdf dist/",
     "dev": "npm run build && wrangler dev",
-    "preview": "npm run build && npx --yes serve dist"
+    "preview": "npm run build && npx --yes serve dist",
+    "pdf": "node scripts/print-pdf.mjs dist dzhukov.pdf"
   },
   "devDependencies": {
     "@fontsource-variable/source-serif-4": "^5.3.2",
+    "playwright": "1.63.0",
     "wrangler": "^4.173.1"
   }
 }

@@ -1,0 +1,48 @@
+# Keeps dzhukov.pdf identical to the site's print view.
+# On main: rebuilds the site, prints it with headless Chromium and commits the PDF when it changed.
+# That commit triggers the Cloudflare deploy again, so the live /dzhukov.pdf follows within a minute.
+# On PRs: same print, as a check (must be exactly 2 A4 pages) and a downloadable artifact; nothing is committed.
+name: PDF from site print
+
+on:
+  push:
+    branches: ['main']
+    paths: ['site/**', 'scripts/print-pdf.mjs', 'package.json', 'package-lock.json', '.github/workflows/pdf.yaml']
+  pull_request:
+    paths: ['site/**', 'scripts/print-pdf.mjs', 'package.json', 'package-lock.json', '.github/workflows/pdf.yaml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pdf-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  print:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get install -y --no-install-recommends poppler-utils
+      - run: npm run build
+      - run: npm run pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dzhukov-pdf
+          path: dzhukov.pdf
+      - name: Commit the PDF if it changed
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          if git diff --quiet -- dzhukov.pdf; then echo "PDF unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898281+github-actions[bot]@users.noreply.github.com"
+          git add dzhukov.pdf
+          git commit -m "Regenerate dzhukov.pdf from the site print ($(git rev-parse --short HEAD))"
+          git push
