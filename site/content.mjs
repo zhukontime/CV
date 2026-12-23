@@ -26,6 +26,7 @@ export const header = {
   },
   contacts: [
     { kind: "email", text: "hi@zhukov.page", href: "mailto:hi@zhukov.page" },
+    { text: "zhukov.page", href: "https://zhukov.page/", print: "zhukov.page", printOnly: true },
     { text: "LinkedIn", href: "https://www.linkedin.com/in/dzhukov404/", print: "linkedin.com/in/dzhukov404" },
     { text: "GitHub", href: "https://github.com/zhukontime", print: "github.com/zhukontime" },
     { text: "Telegram", href: "https://t.me/zhukontime", print: "t.me/zhukontime" },
@@ -37,7 +38,7 @@ export const summary = {
   src: "pdf, first person",
   body: [
     "I've worked in React and TypeScript for 4+ years, split between product features and the developer-facing infrastructure underneath them. ",
-    "Most recently I maintained an in-house design system used by up to 24 developers and led the migrations across the apps built on it. ",
+    "At Quantori I maintained an in-house design system used by up to 24 developers and led the migrations across the apps built on it. ",
     "The domain was scientific software: dense data, D3 plots, document editors, and the performance work that keeps them usable.",
   ],
 };
@@ -48,14 +49,14 @@ export const roles = [
     short: {
       src: "jobtracker stories/agent-workflow + Boop 2026-12-18",
       body: [
-        "I added support for a new headphone model to eara (Linux): my device report and code, shipped by the maintainer, tested on hardware. ",
+        "I added support for a new headphone model to eara (Linux): my device report and code, shipped by the maintainer as proposed, tested on hardware. ",
         "I'm adding a \"follow system\" theme option to Learning Harness (Electron/Next.js). ",
         "I'm building a TypeScript deckbuilder spec-first, in test-led vertical slices with planning and review gates for the coding agents, and I maintain create-cloudflare-grammy-bot on npm.",
       ],
     },
   },
   {
-    org: "Quantori", title: "Software Engineer", dates: "05.2023 – 09.2026", full: true,
+    org: "Quantori", title: "Software Engineer", dates: "05.2023 – 09.2026",
     short: {
       src: "draft from stories",
       body: [
@@ -66,8 +67,8 @@ export const roles = [
     },
     groups: [
       { h: "Design systems", bullets: [
-        ["Built and maintained an in-house React/TypeScript library of <b>73 components</b> consumed by <b>3 production apps</b>; core maintainer, reviewing every change (~100 releases across 8 major versions, published to a private npm registry)."],
         ["Designed a component <b>deprecation mechanism</b>", { n: "brief" }, " that made breaking changes safe to ship: warnings stay visible but never block work. Apps migrated after a single announcement and a few small PRs of mine, scoped to minimize merge conflicts."],
+        ["Built and maintained an in-house React/TypeScript library of <b>73 components</b> consumed by <b>3 production apps</b>; core maintainer, reviewing every change (~100 releases across 8 major versions, published to a private npm registry)."],
         ["Audited components against design mockups and, with the design team, reworked core component APIs (Button, Dialog, Tooltip, Select), standardized theming, and improved accessibility (keyboard navigation, ARIA, screen-reader support)."],
         ["Acted as the bridge between the library and consuming apps for 2+ years: version upgrades, replacing deprecated components, cross-repo bug triage, release announcements."],
       ]},
@@ -84,7 +85,7 @@ export const roles = [
       { h: "Product features", bullets: [
         ["Shipped rich-text document editing with custom chemistry components for an electronic lab notebook, and eliminated its state-driven re-render storms: ~200 ms faster interactions on average, <b>800 → 300 ms</b> in the worst cases."],
         ["Designed the notebook's error-boundary model, scoping failures to the affected component rather than blanking the whole entry."],
-        ["Built interactive D3 dose-response plots for scientists to explore, annotate, and export data; search and filtering with saved, shareable views; and hardened save reliability and access control for sensitive research data."],
+        ["Built interactive D3 dose-response plots for scientists to explore, annotate, and export data; search and filtering with saved, shareable views; and improved save reliability for research data."],
       ]},
     ],
   },
@@ -96,7 +97,7 @@ export const roles = [
     org: "Freelance", title: "Frontend Developer", dates: "09.2022 – 04.2023",
     short: { src: "pdf", body: ["A tile-streaming viewer for very high-resolution scientific imagery, and a client landing page."] },
     groups: [{ bullets: [
-      ["Built a Leaflet.js viewer for extreme-high-resolution scientific imagery (vanilla JS), streaming image tiles from cloud storage; the project reached the semifinals of a scientific contest at St. Petersburg State University."],
+      ["Built a Leaflet.js viewer for very high-resolution scientific imagery (vanilla JS), streaming image tiles from cloud storage; the project reached the semifinals of a scientific contest at St. Petersburg State University."],
       ["Delivered a client landing page end-to-end (HTML/CSS/JS, Bootstrap, Google reCAPTCHA, PHP mailer)."],
     ]}],
   },
