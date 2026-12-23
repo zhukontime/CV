@@ -1,15 +1,28 @@
 # Keeps dzhukov.pdf identical to the site's print view.
 # On main: rebuilds the site, prints it with headless Chromium and commits the PDF when it changed.
-# That commit triggers the Cloudflare deploy again, so the live /dzhukov.pdf follows within a minute.
 # On PRs: same print, as a check (must be exactly 2 A4 pages) and a downloadable artifact; nothing is committed.
 name: PDF from site print
 
 on:
   push:
     branches: ['main']
-    paths: ['site/**', 'scripts/print-pdf.mjs', 'package.json', 'package-lock.json', '.github/workflows/pdf.yaml']
+    paths:
+      [
+        'site/**',
+        'scripts/print-pdf.mjs',
+        'package.json',
+        'package-lock.json',
+        '.github/workflows/pdf.yaml'
+      ]
   pull_request:
-    paths: ['site/**', 'scripts/print-pdf.mjs', 'package.json', 'package-lock.json', '.github/workflows/pdf.yaml']
+    paths:
+      [
+        'site/**',
+        'scripts/print-pdf.mjs',
+        'package.json',
+        'package-lock.json',
+        '.github/workflows/pdf.yaml'
+      ]
   workflow_dispatch:
 
 permissions:
