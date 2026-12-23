@@ -40,7 +40,7 @@ const role = (r) => {
         ${r.groups.map((g) => `${g.h ? `<h4>${g.h}</h4>` : ""}<ul>${g.bullets.map((b) => `<li>${inl(b, true)}</li>`).join("")}</ul>`).join("\n")}
       </details>` : "";
   return `
-    <article class="role${r.full ? " role-full" : ""}">
+    <article class="role">
       <div class="rail dates">${r.dates}</div>
       <div class="main">
         <h3 data-layer="headline" data-src="pdf"><span class="org">${r.org}</span> <span class="sep">·</span> <span class="title">${r.title}</span><span class="dates-inline"> · ${r.dates}</span></h3>
@@ -52,7 +52,7 @@ const role = (r) => {
 const h = C.header;
 const contacts = h.contacts.map((c) => c.kind === "email"
   ? `<li class="email"><a href="${c.href}">${c.text}</a> <button class="copy" type="button" data-copy="${c.text}" aria-label="Copy email address" title="Copy email address"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></li>`
-  : `<li${c.noPrint ? ' class="no-print"' : ""}><a href="${c.href}" data-print="${c.print || ""}">${c.text}</a></li>`).join("");
+  : `<li${c.noPrint ? ' class="no-print"' : c.printOnly ? ' class="print-only"' : ""}><a href="${c.href}" data-print="${c.print || ""}">${c.text}</a></li>`).join("");
 
 const body = `
 <header class="sec masthead">
@@ -123,6 +123,7 @@ button { font:inherit; }
 .expand-all:hover, .expand-all:hover { color:var(--accent); border-color:var(--accent); }
 .expand-all { margin:.3rem 0 .4rem; }
 .no-js .copy, .no-js .expand-all { display:none; }
+.print-only { display:none; }
 /* roles */
 .role { display:grid; grid-template-columns:subgrid; grid-column:1 / -1; margin:0 0 1.6rem; }
 #experience > .main { display:contents; }
@@ -200,8 +201,9 @@ ul.plain { list-style:none; padding:0; margin:0; } ul.plain li { margin:0 0 .5re
 /* print */
 @media print {
   @page { size:A4; margin:13mm 14mm 13mm 22mm; }
+  .print-only { display:list-item; }
   body { font-size:10pt; line-height:1.36; background:#fff; }
-  .role:not(.role-full):has(details.full) .short { display:none; } /* bullets repeat it in print */
+  .role:has(details.full) .short { display:none; } /* bullets repeat it in print */
   .sn-sheet, .theme, .map-strip, .sn-ref, .sn-toggle, .sidenote, .copy, .expand-all, details.full > summary, .no-print { display:none !important; }
   .masthead { padding-top:0; } .masthead h1 { padding-right:0; }
   .page { max-width:none; padding:0 !important; display:block !important; }
