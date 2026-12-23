@@ -8,6 +8,7 @@ export const notes = {
   eb: { src: "story:error-boundaries", body: ["The editor library can't hand its errors to React, so its boundary stays coarse. The rule: if the user can no longer trust the document, say so and offer a reload. If they can, closing and reopening is the retry."] },
   brief: { src: "story:deprecation-mechanism", body: ["The brief was a goal, not a spec: speed up adoption of new components without stalling the apps that use them."] },
   redux: { src: "story:redux-to-mobx", body: ["Why not just add it to Redux? The store was already being replaced, so new code there would have been debt with a known expiry date."] },
+  connector: { src: "story:redux-to-mobx", body: ["The connector passes handlers between the stores, never state, so when the rest of the page migrates, deleting it is the whole cleanup."] },
   vr: { src: "story:visual-regression", body: ["Nobody writes their own image differ. The work was the integration, baseline management, and keeping it from flaking."] },
   hired: { src: "pdf", body: ["One of the four was hired full-time afterwards."] },
   nursing: { src: "draft", body: ["Yes, nursing. The career change is a story for another page."] },
@@ -19,7 +20,7 @@ export const header = {
   availability: {
     src: "pdf + jobtracker",
     body: [
-      "<b>Available now</b> for frontend roles in React and TypeScript, especially design systems and frontend infrastructure. ",
+      "<b>Available now</b> for frontend and product engineering roles in React and TypeScript, from product features to design systems. ",
       "Remote, as an independent contractor; open to relocation. ",
       "Yerevan, UTC+4.", { n: "utc" },
     ],
@@ -73,7 +74,7 @@ export const roles = [
         ["Acted as the bridge between the library and consuming apps for 2+ years: version upgrades, replacing deprecated components, cross-repo bug triage, release announcements."],
       ]},
       { h: "Modernization & migration", bullets: [
-        ["Declined to extend a Redux store already slated for replacement;", { n: "redux" }, " introduced its MobX successor alongside it for the new feature, joined by ", { s: "a connector designed to be removed", x: ". It passes handlers between the stores, never state, so when the rest of the page migrates, deleting it is the whole cleanup" }, "."],
+        ["Declined to extend a Redux store already slated for replacement;", { n: "redux" }, " introduced its MobX successor alongside it for the new feature, joined by a connector designed to be removed.", { n: "connector" }],
         ["Led the migration from SASS to CSS-in-JS across ~25 incremental PRs, replacing legacy styling and ad-hoc components with the shared library and its theming."],
         ["Drove React 19 adoption and JS-to-TypeScript / class-to-hooks modernization across 3 repositories."],
       ]},
